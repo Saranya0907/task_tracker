@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Status</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .card {
+            width: 40%;
+            margin: 50px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #3498db;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Edit Status</h2>
+
+    <form th:action="@{/tl/status/update}" th:object="${status}" method="post">
+        <!-- Timesheet -->
+        <label>Timesheet:</label>
+        <select th:field="*{timesheet}">
+            <option th:each="f : ${T(com.example.task_tracker.model.Status.FillStatus).values()}"
+                    th:value="${f}" th:text="${f}"></option>
+        </select>
+
+        <!-- PPM -->
+        <label>PPM:</label>
+        <select th:field="*{ppm}">
+            <option th:each="f : ${T(com.example.task_tracker.model.Status.FillStatus).values()}"
+                    th:value="${f}" th:text="${f}"></option>
+        </select>
+
+        <!-- Work Mode -->
+        <label>Work Mode:</label>
+        <select th:field="*{workMode}">
+            <option th:each="mode : ${T(com.example.task_tracker.model.Status.WorkMode).values()}"
+                    th:value="${mode}" th:text="${mode}"></option>
+        </select>
+
+        <!-- Hidden ID -->
+        <input type="hidden" th:field="*{id}" />
+
+        <button type="submit">Update Status</button>
+    </form>
+
+    <a th:href="@{/tl/dashboard}" class="back-link">Back to TL Dashboard</a>
+</div>
+
+</body>
+</html>

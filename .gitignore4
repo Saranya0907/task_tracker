@@ -1,0 +1,20 @@
+# Build output
+/target/
+*.class
+*.log
+
+# IDEs and editors
+/.idea/
+/.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+*.jar
+*.war
+*.ear
